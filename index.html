@@ -7,18 +7,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ProgEmu: Towards Interpretable Counterfactual Generation via Multimodal Autoregression</title>
 
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
+  <script type="module">
+    const measurementId = ''; // Set to the project's GA4 web measurement ID (G-...).
 
-    function gtag() {
-      dataLayer.push(arguments);
+    if (measurementId) {
+      window.dataLayer = window.dataLayer || [];
+
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+
+      gtag('js', new Date());
+      gtag('config', measurementId);
+      document.getElementById('dataset-link').addEventListener('click', () => {
+        gtag('event', 'dataset_click');
+      });
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+      document.head.append(tag);
     }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
   </script>
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
@@ -123,16 +132,14 @@
               </span>
               <!-- Dataset Link. -->
               <span class="link-block">
-                <a 
-                  href="mailto:clma24@m.fudan.edu.cn
-                  ?subject=ICG-CXR%20Dataset%20Enquiry
-                  &body=Please%20confirm%20in%20the%20email%20that%20you:%0D%0A-%20already%20hold%20valid,%20independent%20access%20rights%20or%20credentials%20for%20both%20MIMIC-CXR%20and%20CheXpertPlus;%0D%0A-%20will%20use%20the%20data%20only%20for%20non-commercial%20research%20or%20educational%20purposes;%0D%0A-%20will%20not%20redistribute%20any%20data%20or%20the%20private%20link;%0D%0A-%20will%20cite%20the%20original%20datasets%20and%20the%20ProgEmu%20paper%20in%20any%20publication."
+                <a id="dataset-link"
+                  href="mailto:clma24@m.fudan.edu.cn?subject=ICG-CXR%20Dataset%20Enquiry&amp;body=Please%20confirm%20in%20the%20email%20that%20you:%0D%0A-%20already%20hold%20valid,%20independent%20access%20rights%20or%20credentials%20for%20both%20MIMIC-CXR%20and%20CheXpertPlus;%0D%0A-%20will%20use%20the%20data%20only%20for%20non-commercial%20research%20or%20educational%20purposes;%0D%0A-%20will%20not%20redistribute%20any%20data%20or%20the%20private%20link;%0D%0A-%20will%20cite%20the%20original%20datasets%20and%20the%20ProgEmu%20paper%20in%20any%20publication."
                   class="external-link button is-normal is-rounded is-dark"
                 >
                   <span class="icon">
                       <i class="far fa-images"></i>
                   </span>
-                  <span>Data (under submission; click for early access)</span>
+                  <span>Data</span>
                 </a>
             </div>
           </div>
